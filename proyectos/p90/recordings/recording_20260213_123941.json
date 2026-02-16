@@ -1,0 +1,275 @@
+[
+  {
+    "action": "navigate",
+    "name": "Open URL",
+    "value": null,
+    "url": "https://productos-financieros.bancoppel.com/tarjeta-de-credito-qa/bienvenida?simulation=true",
+    "primary": null
+  },
+  {
+    "action": "click",
+    "name": "Comenzar registro",
+    "value": null,
+    "url": null,
+    "primary": {
+      "kind": "xpath",
+      "value": "//*[@data-testid='bancoppel-button' and normalize-space(.)='Comenzar registro']",
+      "score": 1,
+      "meta": {
+        "raw_score": 4,
+        "strategy": "xpath:data-testid"
+      }
+    },
+    "meta": {
+      "tag": "button"
+    }
+  },
+  {
+    "action": "click",
+    "name": "No",
+    "value": null,
+    "url": null,
+    "primary": {
+      "kind": "xpath",
+      "value": "//*[@data-testid='bancoppel-button' and normalize-space(.)='No']",
+      "score": 1,
+      "meta": {
+        "raw_score": 4,
+        "strategy": "xpath:data-testid"
+      }
+    },
+    "meta": {
+      "tag": "button"
+    }
+  },
+  {
+    "action": "click",
+    "name": "Continuar",
+    "value": null,
+    "url": null,
+    "primary": {
+      "kind": "xpath",
+      "value": "//*[@data-testid='bancoppel-button' and normalize-space(.)='Continuar']",
+      "score": 1,
+      "meta": {
+        "raw_score": 4,
+        "strategy": "xpath:data-testid"
+      }
+    },
+    "meta": {
+      "tag": "button"
+    }
+  },
+  {
+    "action": "click",
+    "name": "chevron_right\nNext",
+    "value": null,
+    "url": null,
+    "primary": {
+      "kind": "xpath",
+      "value": "//*[@data-testid='carousel-next-button']",
+      "score": 1,
+      "meta": {
+        "raw_score": 6,
+        "strategy": "xpath:data-testid"
+      }
+    },
+    "meta": {
+      "tag": "button"
+    }
+  },
+  {
+    "action": "click",
+    "name": "chevron_right\nNext",
+    "value": null,
+    "url": null,
+    "primary": {
+      "kind": "xpath",
+      "value": "//*[@data-testid='carousel-next-button']",
+      "score": 1,
+      "meta": {
+        "raw_score": 6,
+        "strategy": "xpath:data-testid"
+      }
+    },
+    "meta": {
+      "tag": "button"
+    }
+  },
+  {
+    "action": "click",
+    "name": "chevron_right\nNext",
+    "value": null,
+    "url": null,
+    "primary": {
+      "kind": "xpath",
+      "value": "//*[@data-testid='carousel-next-button']",
+      "score": 1,
+      "meta": {
+        "raw_score": 6,
+        "strategy": "xpath:data-testid"
+      }
+    },
+    "meta": {
+      "tag": "button"
+    }
+  },
+  {
+    "action": "click",
+    "name": "Siguiente",
+    "value": null,
+    "url": null,
+    "primary": {
+      "kind": "xpath",
+      "value": "//*[@data-testid='bancoppel-button']",
+      "score": 1,
+      "meta": {
+        "raw_score": 6,
+        "strategy": "xpath:data-testid"
+      }
+    },
+    "meta": {
+      "tag": "button"
+    }
+  },
+  {
+    "action": "click",
+    "name": "input",
+    "value": null,
+    "url": null,
+    "primary": {
+      "kind": "xpath",
+      "value": "//*[@aria-label='input']",
+      "score": 3,
+      "meta": {
+        "raw_score": 8,
+        "strategy": "xpath:aria-label"
+      }
+    },
+    "meta": {
+      "tag": "input"
+    }
+  },
+  {
+    "action": "fill",
+    "name": "emiliano",
+    "value": "emiliano",
+    "url": null,
+    "primary": {
+      "kind": "xpath",
+      "value": "//*[@aria-label='input']",
+      "score": 3,
+      "meta": {
+        "raw_score": 8,
+        "strategy": "xpath:aria-label"
+      }
+    },
+    "meta": {
+      "tag": "input"
+    }
+  },
+  {
+    "action": "click",
+    "name": "conditions",
+    "value": null,
+    "url": null,
+    "primary": {
+      "kind": "xpath",
+      "value": "//*[@data-testid='checkbox-input' and normalize-space(.)='conditions']",
+      "score": 1,
+      "meta": {
+        "raw_score": 4,
+        "strategy": "xpath:data-testid"
+      }
+    },
+    "meta": {
+      "tag": "input"
+    }
+  },
+  {
+    "action": "fill",
+    "name": "conditions",
+    "value": "conditions",
+    "url": null,
+    "primary": {
+      "kind": "xpath",
+      "value": "//*[@data-testid='checkbox-input' and normalize-space(.)='conditions']",
+      "score": 1,
+      "meta": {
+        "raw_score": 4,
+        "strategy": "xpath:data-testid"
+      }
+    },
+    "meta": {
+      "tag": "input"
+    }
+  },
+  {
+    "action": "click",
+    "name": "privacy",
+    "value": null,
+    "url": null,
+    "primary": {
+      "kind": "xpath",
+      "value": "//*[@data-testid='checkbox-input' and normalize-space(.)='privacy']",
+      "score": 1,
+      "meta": {
+        "raw_score": 4,
+        "strategy": "xpath:data-testid"
+      }
+    },
+    "meta": {
+      "tag": "input"
+    }
+  },
+  {
+    "action": "fill",
+    "name": "privacy",
+    "value": "privacy",
+    "url": null,
+    "primary": {
+      "kind": "xpath",
+      "value": "//*[@data-testid='checkbox-input' and normalize-space(.)='privacy']",
+      "score": 1,
+      "meta": {
+        "raw_score": 4,
+        "strategy": "xpath:data-testid"
+      }
+    },
+    "meta": {
+      "tag": "input"
+    }
+  },
+  {
+    "action": "click",
+    "name": "Continuar",
+    "value": null,
+    "url": null,
+    "primary": {
+      "kind": "xpath",
+      "value": "//*[@data-testid='bancoppel-button' and normalize-space(.)='Continuar']",
+      "score": 1,
+      "meta": {
+        "raw_score": 4,
+        "strategy": "xpath:data-testid"
+      }
+    },
+    "meta": {
+      "tag": "button"
+    }
+  },
+  {
+    "action": "navigate",
+    "name": "Open URL",
+    "value": null,
+    "url": "https://productos-financieros.bancoppel.com/tarjeta-de-credito-qa/datos-personales",
+    "primary": null
+  },
+  {
+    "action": "navigate",
+    "name": "Open URL",
+    "value": null,
+    "url": "https://productos-financieros.bancoppel.com/tarjeta-de-credito-qa/datos-personales/telefono",
+    "primary": null
+  }
+]

@@ -1,0 +1,1 @@
+from .genreport import GenReport

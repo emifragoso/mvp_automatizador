@@ -1,0 +1,4 @@
+selenium>=4.10
+behave>=1.2.6
+pyside6>=6.6
+reportlab>=4.0
