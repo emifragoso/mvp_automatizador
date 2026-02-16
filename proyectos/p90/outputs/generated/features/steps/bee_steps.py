@@ -706,9 +706,65 @@ def _looks_checkbox_step(st: dict, locs=None) -> bool:
         if tag_meta == "input" and name in ("conditions", "privacy", "terms", "policy"):
             return True
 
+        # Fallback amplio: un click sobre <input> suele ser checkbox/radio estilizado
+        # donde el <input> real puede estar oculto (rect 0x0) y por eso falla _find_present().
+        # Preferimos intentar _find_any() en esos casos.
+        action = (st.get("action") or "").strip().lower()
+        if tag_meta == "input" and action == "click":
+            return True
+
         return False
     except Exception:
         return False
+
+
+def _dismiss_active_modal(driver) -> None:
+    """Intenta cerrar un modal/dialogo visible que pueda bloquear clicks en el fondo.
+
+    Caso típico: abrir Términos y Condiciones -> backdrop bloquea el formulario.
+    """
+    try:
+        dialogs = driver.find_elements(By.CSS_SELECTOR, "[role='dialog'][aria-modal='true'], .modal, .MuiDialog-root")
+        dlg = None
+        for d in dialogs:
+            try:
+                if d.is_displayed():
+                    dlg = d
+                    break
+            except Exception:
+                continue
+        if dlg is None:
+            return
+
+        # Botones/links de cierre comunes
+        close_selectors = [
+            (By.XPATH, "//a[normalize-space(.)='Cerrar']"),
+            (By.XPATH, "//button[normalize-space(.)='Cerrar']"),
+            (By.XPATH, "//button[contains(@aria-label,'Cerrar') or contains(@title,'Cerrar') or contains(@aria-label,'Close') or contains(@title,'Close')]") ,
+            (By.CSS_SELECTOR, "button[aria-label='Close'], button[aria-label='Cerrar']"),
+        ]
+        for by, sel in close_selectors:
+            try:
+                els = driver.find_elements(by, sel)
+                for e in els:
+                    try:
+                        if e.is_displayed() and e.is_enabled():
+                            _click_robust(driver, e)
+                            time.sleep(0.2)
+                            return
+                    except Exception:
+                        continue
+            except Exception:
+                continue
+
+        # Fallback: ESC
+        try:
+            ActionChains(driver).send_keys(Keys.ESCAPE).perform()
+            time.sleep(0.2)
+        except Exception:
+            pass
+    except Exception:
+        return
 
 def _click_checkbox_smart(driver, el) -> bool:
     """Click robusto para checkbox/radio estilizados (input oculto, label clickable, etc.)"""
@@ -901,6 +957,16 @@ def _do_one(context, st: dict):
         locs = dedup
 
     if action == "click":
+        # Algunos flujos abren un modal (p.ej. "Términos y condiciones") que bloquea el formulario.
+        # Si el siguiente step es un checkbox del formulario, cerramos el modal antes de intentar click.
+        try:
+            meta0 = st.get("meta") or {}
+            tag0 = (meta0.get("tag") or "").strip().lower()
+            nm0 = (name or "").strip().lower()
+            if (tag0 == "input") and (nm0 in ("conditions", "privacy", "terms", "policy")):
+                _dismiss_active_modal(driver)
+        except Exception:
+            pass
         # Opcionalidad: si el botón no existe (p.ej. popups intermitentes), puedes omitirlo.
         optional = False
         try:
@@ -972,7 +1038,12 @@ def _do_one(context, st: dict):
 
                 for _ in range(max_retries):
                     try:
-                        el2 = _find_present(driver, locs, timeout=min(8.0, click_timeout))
+                        # Para inputs (checkbox/radio estilizados) el elemento real puede ser hidden.
+                        # En esos casos preferimos DOM-presence para luego clickear label/wrapper.
+                        if _looks_checkbox_step(st, locs) or ((st.get("meta") or {}).get("tag") or "").strip().lower() == "input":
+                            el2 = _find_any(driver, locs, timeout=min(8.0, click_timeout))
+                        else:
+                            el2 = _find_present(driver, locs, timeout=min(8.0, click_timeout))
                         try:
                             _wait_overlays_gone(driver, max_wait=3.0)
                         except Exception:
@@ -991,6 +1062,10 @@ def _do_one(context, st: dict):
                         continue
                     except ElementClickInterceptedException as ee:
                         last = ee
+                        try:
+                            _dismiss_active_modal(driver)
+                        except Exception:
+                            pass
                         try:
                             _wait_overlays_gone(driver, max_wait=2.0)
                         except Exception:
